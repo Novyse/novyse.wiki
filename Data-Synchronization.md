@@ -145,16 +145,16 @@ Crucially, these event logs **never** contain the creation of an entity (e.g., s
 
 These events manage the evolution of a conversation. They are synchronized only with users who are currently active members of the chat.
 
-| Event            | Payload                   | Visibility            |
-| :--------------- | :------------------------ | :-------------------- |
-| MESSAGE_EDITED   | `{ messageID, content }`  | **Chat Members Only** |
-| REACTION_ADDED   | `{ messageID, reaction }` | **Chat Members Only** |
-| REACTION_REMOVED | `{ messageID, reaction }` | **Chat Members Only** |
-| MESSAGE_DELETED  | `{ messageID }`           | **Chat Members Only** |
-| MESSAGE_PINNED   | `{ messageID }`           | **Chat Members Only** |
-| MESSAGE_UNPINNED | `{ messageID }`           | **Chat Members Only** |
-| MEMBER_JOINED    | `{}`                      | **Chat Members Only** |
-| MEMBER_LEFT      | `{}`                      | **Chat Members Only** |
+| Event            | Payload                         | Visibility            |
+| :--------------- | :------------------------------ | :-------------------- |
+| MESSAGE_EDITED   | `{ messageID, content, files }` | **Chat Members Only** |
+| REACTION_ADDED   | `{ messageID, reaction }`       | **Chat Members Only** |
+| REACTION_REMOVED | `{ messageID, reaction }`       | **Chat Members Only** |
+| MESSAGE_DELETED  | `{ messageID }`                 | **Chat Members Only** |
+| MESSAGE_PINNED   | `{ messageID }`                 | **Chat Members Only** |
+| MESSAGE_UNPINNED | `{ messageID }`                 | **Chat Members Only** |
+| MEMBER_JOINED    | `{}`                            | **Chat Members Only** |
+| MEMBER_LEFT      | `{}`                            | **Chat Members Only** |
 
 > ### Optimized Message Mutations
 >
