@@ -1,11 +1,11 @@
 # Client Settings Architecture
 
-User settings in Novyse are divided between **global preferences** synchronized in real-time across all devices and **local configurations** stored strictly within the client device's local SQLite database.
+User settings in Novyse are divided between **synchronized preferences** replicated across the user's clients and **local configurations** stored strictly in the client device's SQLite database.
 
 > ## Synchronization Model
 >
-> - **Synchronized (`[Synchronized]`)**: Changes generate an atomic event in the `user_events` pipeline. The Sync Engine broadcasts these events via WebSocket/FCM to ensure state consistency across desktop, web, and mobile clients.
-> - **Local Only (`[Local Only]`)**: Persisted strictly in the local SQLite `local_settings` table. These govern hardware-dependent configurations (e.g. microphone drivers, screen resolutions, audio DSP thresholds, local cache limits, and OS startup flags).
+> - **Synchronized (`[Synchronized]`)**: A changed preference generates a `SETTING_UPDATED` event in the existing `user_events` pipeline. Events are fetched with the existing `userEventID` used for all private user events and are broadcast to connected clients over Socket.IO. On reconnect, clients fetch missed events through the normal delta sync.
+> - **Local Only (`[Local Only]`)**: Persisted strictly in the local SQLite `local_settings` table. These govern hardware-dependent configurations (e.g. microphone drivers, screen resolutions, audio DSP thresholds, local cache limits, and OS startup flags). Local values are never sent through settings sync.
 
 ---
 

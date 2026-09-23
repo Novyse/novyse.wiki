@@ -87,6 +87,7 @@ The local SQLite database is organized to mirror the server's materialized state
 | `pinned_message`   | Specific messages highlighted/pinned within a chat and sub-channel.                                 |
 | `message_reply`    | Relational mapping for quote replies, threading, and text range selections.                         |
 | `message_read`     | Read receipts tracking the highest read messages per user in a chat/sub-channel.                    |
+| `favorite_message` | User-specific bookmarks for favorited messages across chats and sub-channels.                        |
 
 ### 4. Media & Assets
 
@@ -102,5 +103,6 @@ The local SQLite database is organized to mirror the server's materialized state
 | `pending_message` | Legacy queue table for outgoing messages waiting for connectivity.                                                |
 | `pending_file`    | Temporary registry for local file paths and active S3 upload states.                                              |
 | `queue_job`       | Production offline-first execution queue supporting priority, retry backoff, progress, and payload serialization. |
+| `local_settings` | Local-only settings and materialized copies of synchronized preferences, keyed by catalog setting key. |
 
 > By storing this entire relational structure locally, Novyse can recover from crashes, survive network loss, and provide a desktop-class snappy experience.

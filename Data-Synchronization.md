@@ -24,7 +24,7 @@ When the app starts with an empty database, it performs a full bootstrap.
 | Step  | Action       | Description                                                                                                         |
 | :---- | :----------- | :------------------------------------------------------------------------------------------------------------------ |
 | **1** | **Request**  | Client calls [GET /user/initialize](https://www.novyse.com/documentation/api/gateway#tag/user/GET/user/initialize). |
-| **2** | **Snapshot** | Server provides the full Materialized State (latest messages, active chats).                                        |
+| **2** | **Snapshot** | Server provides the full Materialized State (latest messages, active chats, synchronized settings).                |
 | **3** | **Baseline** | Server returns the **Maximum Current IDs** for all entities to set local cursors.                                   |
 
 ### 2. Update
@@ -50,7 +50,7 @@ When the app wakes up or regains connectivity, it fetches only the delta. The se
 > | users.new    | Full user profiles for users the client lacks                                    |
 > | users.events | Incremental profile events for users the client already has                      |
 > | messages     | Flat array, all new messages from both new and existing chats                    |
-> | local        | Private user events (theme, muted chats, folders)                                |
+> | local        | Private user events (synchronized settings, pinned chats, favorites)            |
 
 ## Network Transport: Ping & Fetch
 
@@ -189,10 +189,13 @@ These events track changes to public-facing user data. They power the "Address B
 
 These events synchronize a user's private configuration and interaction metadata across all their personal devices.
 
-| Event         | Payload                  | Visibility     |
-| :------------ | :----------------------- | :------------- |
-| CHAT_PINNED   | `{ chatUUID, position }` | **Owner Only** |
-| CHAT_UNPINNED | `{ chatUUID }`           | **Owner Only** |
+| Event               | Payload                          | Visibility     |
+| :------------------ | :------------------------------- | :------------- |
+| CHAT_PINNED         | `{ chatUUID, position }`         | **Owner Only** |
+| CHAT_UNPINNED       | `{ chatUUID }`                   | **Owner Only** |
+| MESSAGE_FAVORITED   | `{ chatUUID, subID, messageID }` | **Owner Only** |
+| MESSAGE_UNFAVORITED | `{ chatUUID, subID, messageID }` | **Owner Only** |
+| SETTING_UPDATED     | `{ key, value }`                 | **Owner Only** |
 
 ---
 
